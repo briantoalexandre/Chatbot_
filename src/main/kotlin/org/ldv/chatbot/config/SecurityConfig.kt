@@ -28,7 +28,7 @@ class SecurityConfig {
                         "/favicon.ico",
                         "/error"
                     ).permitAll()
-                    .requestMatchers("/admin/**").hasRole("ADMIN")
+                    .requestMatchers("/admin/**", "/modeles/**").hasRole("ADMIN")
                     .anyRequest().authenticated()
             }
             .formLogin { form ->

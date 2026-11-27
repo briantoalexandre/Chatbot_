@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="fr" xmlns:th="http://www.thymeleaf.org" th:replace="~{base :: base(~{::content}, 'Détails du modèle', 'models')}">
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{base :: base(~{::content}, 'Détails du modèle', 'models')}">
 <section th:fragment="content">
     <div class="heading">
         <div>
@@ -11,17 +12,17 @@
     <div class="card">
         <h2 th:text="${modele.nom}">Nom du modèle</h2>
         <p th:text="${modele.description}">Description</p>
-        <p>
-            <strong>URL API :</strong>
-            <span th:text="${modele.urlAPI}"></span>
+        <p><strong>Fournisseur :</strong>
+            <span th:text="${modele.fourniseurIA != null ? modele.fourniseurIA.nom : '—'}">Fournisseur</span>
         </p>
-        <p>
-            <strong>Logo :</strong>
-            <span th:text="${modele.cheminLogo}"></span>
-        </p>
-        <a class="btn btn-warning"
-           th:href="@{{id}/modifier(id=${modele.id})}">
-            Modifier</a>
+        <p><strong>URL API :</strong> <span th:text="${modele.urlAPI}"></span></p>
+        <p><strong>Logo :</strong> <span th:text="${modele.cheminLogo}"></span></p>
+        <a class="btn primary" th:href="@{/modeles/{id}/modifier(id=${modele.id})}">Modifier</a>
+        <form method="post" th:action="@{/modeles/{id}/supprimer(id=${modele.id})}"
+              style="display:inline"
+              onsubmit="return confirm('Supprimer définitivement ce modèle ?');">
+            <button type="submit" class="btn outline">Supprimer</button>
+        </form>
         <a class="btn outline" th:href="@{/modeles}">Retour à la liste</a>
     </div>
 </section>
